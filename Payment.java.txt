@@ -1,0 +1,59 @@
+package udemy_clone;
+
+import java.util.Scanner;
+
+public class Payment {
+   public void processPayment(double amount) {
+      Scanner scanner = new Scanner(System.in);
+      System.out.println("\nSelect payment method:");
+      System.out.println("1. Credit Card");
+      System.out.println("2. UPI");
+      System.out.print("Enter your choice: ");
+      int paymentChoice = scanner.nextInt();
+      scanner.nextLine();
+      boolean paymentProcessed = false;
+      switch(paymentChoice) {
+      case 1:
+         paymentProcessed = this.processCreditCardPayment();
+         break;
+      case 2:
+         paymentProcessed = this.processUpiPayment();
+         break;
+      default:
+         System.out.println("\nInvalid payment method selected.\r\n");
+      }
+
+      if (paymentProcessed) {
+         System.out.println("\nPayment of $" + amount + " processed successfully.\r\n");
+         System.out.println("\nThank you for your purchase!");
+      } else {
+         System.out.println("\nPayment failed. Please try again.");
+      }
+
+   }
+
+   private boolean processCreditCardPayment() {
+      Scanner scanner = new Scanner(System.in);
+      System.out.print("Enter credit card number: (e.g .,0000000000000016) : ");
+      String cardNumber = scanner.nextLine();
+      if (cardNumber.length() == 16) {
+         return true;
+      } else {
+         System.out.println("\nInvalid card number.");
+         return false;
+      }
+   }
+
+   private boolean processUpiPayment() {
+      Scanner scanner = new Scanner(System.in);
+      System.out.print("Enter UPI ID (e.g., example@upi) : ");
+      String upiId = scanner.nextLine();
+      if (upiId.contains("@")) {
+         return true;
+      } else {
+         System.out.println("\nInvalid UPI ID.");
+         return false;
+      }
+   }
+}
+

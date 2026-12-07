@@ -1,0 +1,74 @@
+package udemy_clone;
+
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Scanner;
+
+public class Login {
+   private Connectivity connectivity;
+   private String username;
+   private String password;
+
+   public Login(Connectivity connectivity) {
+      this.connectivity = connectivity;
+   }
+
+   public void register() {
+      Scanner scanner = new Scanner(System.in);
+      System.out.print("Set username: ");
+      this.username = scanner.nextLine();
+      System.out.print("Set password: ");
+      this.password = scanner.nextLine();
+      this.connectivity.registerUser(this.username, this.password);
+   }
+
+   public boolean promptLogin() {
+      Scanner scanner = new Scanner(System.in);
+      System.out.print("Enter username: ");
+      String inputUsername = scanner.nextLine();
+      System.out.print("Enter password: ");
+      String inputPassword = scanner.nextLine();
+      String query = "SELECT * FROM users WHERE username = ? AND password1 = ?";
+
+      try {
+         Throwable var5 = null;
+         Object var6 = null;
+
+         try {
+            PreparedStatement stmt = this.connectivity.getConnection().prepareStatement(query);
+
+            try {
+               stmt.setString(1, inputUsername);
+               stmt.setString(2, inputPassword);
+               ResultSet resultSet = stmt.executeQuery();
+               if (resultSet.next()) {
+                  System.out.println("..............Login successful............!\r\n");
+                  return true;
+               }
+
+               System.out.println("\n..........Invalid username or password............");
+            } finally {
+               if (stmt != null) {
+                  stmt.close();
+               }
+
+            }
+
+            return false;
+         } catch (Throwable var16) {
+            if (var5 == null) {
+               var5 = var16;
+            } else if (var5 != var16) {
+               var5.addSuppressed(var16);
+            }
+
+            throw var5;
+         }
+      } catch (SQLException var17) {
+         System.out.println("Error during login: " + var17.getMessage());
+         return false;
+      }
+   }
+}
+

@@ -1,0 +1,98 @@
+package udemy_clone;
+
+import java.util.Scanner;
+
+public class udemy_main {
+   public static void main(String[] args) {
+      Scanner scanner = new Scanner(System.in);
+      Connectivity connectivity = new Connectivity();
+      Login login = new Login(connectivity);
+      boolean loggedIn = false;
+      System.out.println("*********************SKILLBOOSTER********************\r\n");
+      System.out.println("------------WELCOME TO SKILLBOOSTER------------\r\n");
+      System.out.println("Learning that gets you Skills for your present and your future.\r\n Get started with us....");
+
+      while(!loggedIn) {
+         System.out.println("\n1. Register");
+         System.out.println("2. Login");
+         System.out.println("3. Exit");
+         System.out.print("Enter your choice: ");
+         int choice = scanner.nextInt();
+         scanner.nextLine();
+         switch(choice) {
+         case 1:
+            login.register();
+            break;
+         case 2:
+            loggedIn = login.promptLogin();
+            break;
+         case 3:
+            System.out.println("\nExiting the program. Goodbye!\r\n");
+            scanner.close();
+            connectivity.closeConnection();
+            return;
+         default:
+            System.out.println("\nInvalid choice. Please try again.\r\n");
+         }
+      }
+
+      Course course1 = new Course("Java Programming ", "Learn Java from scratch", 19.99D);
+      Course course2 = new Course("Python Programming", "Learn Python for Data Science", 22.99D);
+      Course course3 = new Course("Web Development", "Build modern web apps", 29.99D);
+      Course course4 = new Course("Microsoft Power BI Desktop", "for Business Intelligence", 59.99D);
+      Course course5 = new Course("Communication Fundamentals", "How To Communicate Better", 35.99D);
+      Cart cart = new Cart(connectivity);
+
+      while(true) {
+         System.out.println("\n******Explore our content****** ");
+         System.out.println("\n1. View Courses");
+         System.out.println("2. View Cart");
+         System.out.println("3. Add Course to Cart");
+         System.out.println("4. Checkout");
+         System.out.print("Enter your choice : ");
+         int cartChoice = scanner.nextInt();
+         scanner.nextLine();
+         switch(cartChoice) {
+         case 1:
+            System.out.println("All the skills you need in one place\r\n");
+            System.out.println("\n.........Available Courses...........:\r\n");
+            System.out.println(String.valueOf(course1) + "\r\n");
+            System.out.println(String.valueOf(course2) + "\r\n");
+            System.out.println(String.valueOf(course3) + "\r\n");
+            System.out.println(String.valueOf(course4) + "\r\n");
+            System.out.println(String.valueOf(course5) + "\r\n");
+            break;
+         case 2:
+            cart.viewCart();
+            break;
+         case 3:
+            System.out.println("\nEnter the name of the course you want to add to your cart:");
+            String courseName = scanner.nextLine();
+            if (courseName.equalsIgnoreCase("Java Programming")) {
+               cart.addCourse(course1);
+            } else if (courseName.equalsIgnoreCase("Python Programming")) {
+               cart.addCourse(course2);
+            } else if (courseName.equalsIgnoreCase("Web Development")) {
+               cart.addCourse(course3);
+            } else if (courseName.equalsIgnoreCase("Microsoft Power BI Desktop")) {
+               cart.addCourse(course4);
+            } else if (courseName.equalsIgnoreCase("Communication Fundamentals")) {
+               cart.addCourse(course5);
+            } else {
+               System.out.println("\nCourse not found.\r\n");
+            }
+            break;
+         case 4:
+            System.out.println("\nTotal Price: $" + cart.getTotalPrice());
+            Payment payment = new Payment();
+            payment.processPayment(cart.getTotalPrice());
+            scanner.close();
+            connectivity.closeConnection();
+            return;
+         default:
+            System.out.println("\nInvalid choice. Please try again.");
+         }
+      }
+   }
+}
+

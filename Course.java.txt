@@ -1,0 +1,30 @@
+package udemy_clone;
+
+public class Course {
+   private String courseName;
+   private String description1;
+   private double price;
+
+   public Course(String courseName, String description1, double price) {
+      this.courseName = courseName;
+      this.description1 = description1;
+      this.price = price;
+   }
+
+   public String getCourseName() {
+      return this.courseName;
+   }
+
+   public String getDescription() {
+      return this.description1;
+   }
+
+   public double getPrice() {
+      return this.price;
+   }
+
+   public String toString() {
+      return this.courseName + " - " + this.description1 + " ($" + this.price + ")";
+   }
+}
+

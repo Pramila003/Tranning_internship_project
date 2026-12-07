@@ -1,0 +1,101 @@
+package udemy_clone;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class Connectivity {
+   private Connection connection;
+   private Statement statement;
+
+   public Connectivity() {
+      String url = "jdbc:mysql://localhost:3306/user_db";
+      String user = "root";
+      String password = "root@1234";
+
+      try {
+         Class.forName("com.mysql.cj.jdbc.Driver");
+         this.connection = DriverManager.getConnection(url, user, password);
+         this.statement = this.connection.createStatement();
+         System.out.println("\n__________________Connected to the MySQL database!____________________\r\n");
+      } catch (Exception var5) {
+         System.out.println("Error: Unable to connect to the database.");
+         var5.printStackTrace();
+      }
+
+   }
+
+   public Connection getConnection() {
+      return this.connection;
+   }
+
+   public void registerUser(String username, String password1) {
+      try {
+         String checkUserQuery = "SELECT * FROM users WHERE username = ?";
+         PreparedStatement checkStmt = this.connection.prepareStatement(checkUserQuery);
+         checkStmt.setString(1, username);
+         ResultSet resultSet = checkStmt.executeQuery();
+         if (resultSet.next()) {
+            System.out.println("\nUsername already exists. Please choose another username.\r\n");
+            return;
+         }
+
+         String insertQuery = "INSERT INTO users (username, password1) VALUES (?, ?)";
+         PreparedStatement insertStmt = this.connection.prepareStatement(insertQuery);
+         insertStmt.setString(1, username);
+         insertStmt.setString(2, password1);
+         int rowsInserted = insertStmt.executeUpdate();
+         if (rowsInserted > 0) {
+            System.out.println("\nUser registered successfully!\r\n");
+         } else {
+            System.out.println("\nError: User not registered.");
+         }
+      } catch (SQLException var9) {
+         System.out.println("Error while registering user: " + var9.getMessage());
+         var9.printStackTrace();
+      }
+
+   }
+
+   public void closeConnection() {
+      try {
+         if (this.statement != null) {
+            this.statement.close();
+         }
+
+         if (this.connection != null) {
+            this.connection.close();
+         }
+
+         System.out.println("\nDatabase connection closed successfully...\r\n");
+      } catch (SQLException var2) {
+         System.out.println("Error: Unable to close the database connection.");
+         var2.printStackTrace();
+      }
+
+   }
+
+   public void addCourseToDatabase(String courseName, String description1, double price) {
+      try {
+         String insertCourseQuery = "INSERT INTO courses (courseName, description1, price) VALUES (?, ?, ?)";
+         PreparedStatement insertCourseStmt = this.connection.prepareStatement(insertCourseQuery);
+         insertCourseStmt.setString(1, courseName);
+         insertCourseStmt.setString(2, description1);
+         insertCourseStmt.setDouble(3, price);
+         int rowsInserted = insertCourseStmt.executeUpdate();
+         if (rowsInserted > 0) {
+            System.out.println("\nCourse added successfully to the database!\r\n");
+         } else {
+            System.out.println("\nError: Course not added to the database.");
+         }
+      } catch (SQLException var8) {
+         System.out.println("Error while adding course: " + var8.getMessage());
+         var8.printStackTrace();
+      }
+
+   }
+}
+
